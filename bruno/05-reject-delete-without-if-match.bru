@@ -1,0 +1,17 @@
+meta {
+  name: Reject delete without If-Match
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Reject delete without If-Match", function () {
+    expect(res.getStatus()).to.equal(428);
+  });
+}

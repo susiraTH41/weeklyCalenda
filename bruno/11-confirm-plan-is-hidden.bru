@@ -1,0 +1,17 @@
+meta {
+  name: Confirm plan is hidden
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Confirm plan is hidden", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

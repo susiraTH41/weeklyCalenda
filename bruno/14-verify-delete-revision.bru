@@ -1,0 +1,18 @@
+meta {
+  name: Verify delete revision
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/plans/{{planId}}/revisions
+  body: none
+  auth: none
+}
+
+tests {
+  test("Verify delete revision", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().map((revision) => revision.action)).to.deep.equal(['deleted', 'updated', 'created']);
+  });
+}

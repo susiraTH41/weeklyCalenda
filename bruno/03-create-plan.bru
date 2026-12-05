@@ -1,0 +1,34 @@
+meta {
+  name: Create plan
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/plans
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Bruno QA - ออกกำลังกาย",
+    "categoryId": "{{healthCategoryId}}",
+    "startsAt": "2026-12-08T05:15:00+07:00",
+    "endsAt": "2026-12-08T06:15:00+07:00",
+    "notes": "รายการทดสอบจาก Bruno"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar('planId', res.getBody().id);
+  }
+}
+
+tests {
+  test("Create plan", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(bru.getVar('planId')).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+  });
+}

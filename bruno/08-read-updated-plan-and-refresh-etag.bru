@@ -1,0 +1,25 @@
+meta {
+  name: Read updated plan and refresh ETag
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar('currentEtag', res.getHeader('etag'));
+  }
+}
+
+tests {
+  test("Read updated plan and refresh ETag", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().title).to.equal('Bruno QA - ออกกำลังกาย (แก้ไข)');
+    expect(bru.getVar('currentEtag')).not.to.equal(bru.getVar('originalEtag'));
+  });
+}

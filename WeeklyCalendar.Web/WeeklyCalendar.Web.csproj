@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>WeeklyCalendar.Web</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WeeklyCalendar.Application/WeeklyCalendar.Application.csproj" />
+    <ProjectReference Include="../WeeklyCalendar.Infrastructure/WeeklyCalendar.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.23" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

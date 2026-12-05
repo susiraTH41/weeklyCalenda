@@ -1,0 +1,18 @@
+meta {
+  name: List categories
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/categories
+  body: none
+  auth: none
+}
+
+tests {
+  test("List categories", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().some((category) => category.id === bru.getEnvVar('healthCategoryId'))).to.equal(true);
+  });
+}

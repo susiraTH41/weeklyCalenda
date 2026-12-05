@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="WeeklyCalendar.Domain/WeeklyCalendar.Domain.csproj" />
+  <Project Path="WeeklyCalendar.Application/WeeklyCalendar.Application.csproj" />
+  <Project Path="WeeklyCalendar.Infrastructure/WeeklyCalendar.Infrastructure.csproj" />
+  <Project Path="WeeklyCalendar.Web/WeeklyCalendar.Web.csproj" />
+  <Project Path="WeeklyCalendar.Tests/WeeklyCalendar.Tests.csproj" />
+</Solution>

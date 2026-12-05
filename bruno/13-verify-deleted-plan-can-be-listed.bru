@@ -1,0 +1,19 @@
+meta {
+  name: Verify deleted plan can be listed
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/plans?weekStart={{weekStart}}&includeDeleted=true
+  body: none
+  auth: none
+}
+
+tests {
+  test("Verify deleted plan can be listed", function () {
+    expect(res.getStatus()).to.equal(200);
+    const plan = res.getBody().find((entry) => entry.id === bru.getVar('planId'));
+    expect(plan.deletedAt).to.be.a('string');
+  });
+}

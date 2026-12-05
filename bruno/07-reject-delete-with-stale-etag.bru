@@ -1,0 +1,21 @@
+meta {
+  name: Reject delete with stale ETag
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+headers {
+  If-Match: {{originalEtag}}
+}
+
+tests {
+  test("Reject delete with stale ETag", function () {
+    expect(res.getStatus()).to.equal(412);
+  });
+}

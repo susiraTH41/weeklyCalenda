@@ -1,0 +1,21 @@
+meta {
+  name: Delete test plan
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+headers {
+  If-Match: {{currentEtag}}
+}
+
+tests {
+  test("Delete test plan", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

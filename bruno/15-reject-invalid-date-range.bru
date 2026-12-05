@@ -1,0 +1,27 @@
+meta {
+  name: Reject invalid date range
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/plans
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Bruno QA - ออกกำลังกาย",
+    "categoryId": "{{healthCategoryId}}",
+    "startsAt": "2026-12-08T05:15:00+07:00",
+    "endsAt": "2026-12-08T05:15:00+07:00",
+    "notes": "รายการทดสอบจาก Bruno"
+  }
+}
+
+tests {
+  test("Reject invalid date range", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

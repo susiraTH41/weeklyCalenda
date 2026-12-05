@@ -1,0 +1,105 @@
+{
+  "timeZone": "Asia/Bangkok",
+  "activities": [
+    {
+      "key": "wake",
+      "title": "ตื่นนอน",
+      "categoryId": "019ab000-0000-7000-8000-000000000003",
+      "startLocalTime": "05:00",
+      "endLocalTime": "05:15",
+      "endDayOffset": 0,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "exercise",
+      "title": "ออกกำลังกาย",
+      "categoryId": "019ab000-0000-7000-8000-000000000002",
+      "startLocalTime": "05:15",
+      "endLocalTime": "06:15",
+      "endDayOffset": 0,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "get-ready",
+      "title": "อาบน้ำแต่งตัว",
+      "categoryId": "019ab000-0000-7000-8000-000000000003",
+      "startLocalTime": "06:15",
+      "endLocalTime": "07:15",
+      "endDayOffset": 0,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "work",
+      "title": "ทำงาน",
+      "categoryId": "019ab000-0000-7000-8000-000000000001",
+      "startLocalTime": "08:00",
+      "endLocalTime": "17:00",
+      "endDayOffset": 0,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "key": "dinner",
+      "title": "กินข้าวเย็น",
+      "categoryId": "019ab000-0000-7000-8000-000000000003",
+      "startLocalTime": "18:30",
+      "endLocalTime": "19:00",
+      "endDayOffset": 0,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "key": "sleep",
+      "title": "นอน",
+      "categoryId": "019ab000-0000-7000-8000-000000000002",
+      "startLocalTime": "23:00",
+      "endLocalTime": "05:00",
+      "endDayOffset": 1,
+      "isoWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

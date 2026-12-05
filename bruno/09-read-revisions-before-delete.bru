@@ -1,0 +1,18 @@
+meta {
+  name: Read revisions before delete
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/plans/{{planId}}/revisions
+  body: none
+  auth: none
+}
+
+tests {
+  test("Read revisions before delete", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().map((revision) => revision.action)).to.deep.equal(['updated', 'created']);
+  });
+}

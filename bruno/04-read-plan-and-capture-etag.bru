@@ -1,0 +1,25 @@
+meta {
+  name: Read plan and capture ETag
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/plans/{{planId}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    bru.setVar('originalEtag', res.getHeader('etag'));
+  }
+}
+
+tests {
+  test("Read plan and capture ETag", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader('etag')).to.equal('"' + res.getBody().rowVersion + '"');
+    expect(res.getBody().startsAt).to.equal('2026-12-07T22:15:00Z');
+  });
+}
